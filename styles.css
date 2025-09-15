@@ -1,0 +1,116 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+a-scene,
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+body,
+a-scene,
+canvas {
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.a-enter-vr-button,
+.a-enter-vr-modal,
+.a-enter-vr-modal a {
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+canvas.orbit-cursor {
+    cursor: -webkit-grab;
+    cursor: grab;
+}
+
+canvas.orbit-cursor.dragging {
+    cursor: -webkit-grabbing;
+    cursor: grabbing;
+}
+
+.anim-example {
+    -webkit-animation: fadein 0.3s linear;
+    animation: fadein 0.3s linear;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+}
+
+@-webkit-keyframes fadein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.a-inspector-loader .dots span {
+    -webkit-animation: dots-1 2s infinite steps(1);
+    animation: dots-1 2s infinite steps(1);
+}
+
+.a-inspector-loader .dots span:first-child+span {
+    -webkit-animation-name: dots-2;
+    animation-name: dots-2;
+}
+
+.a-canvas.a-grab-cursor:hover {
+    cursor: -webkit-grab !important;
+    cursor: -moz-grab !important;
+    cursor: grab !important;
+}
+
+.a-canvas.a-grab-cursor:active {
+    cursor: -webkit-grabbing !important;
+    cursor: -moz-grabbing !important;
+    cursor: grabbing !important;
+}
+
+.a-enter-vr-button,
+.a-enter-ar-button {
+    -webkit-transition: background-color .05s ease !important;
+    transition: background-color .05s ease !important;
+}
+
+
+/* Barre de navigation */
+
+.ui {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, .45);
+    color: #fff;
+    font: 14px/1.2 system-ui, sans-serif;
+}
+
+.ui a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 12px;
+}
+
+.ui a:hover {
+    text-decoration: underline;
+}

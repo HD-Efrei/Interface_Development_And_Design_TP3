@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exo 4</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <script src="https://aframe.io/releases/1.4.1/aframe.min.js"></script>
+
+    <script src="scripts/hdr.js" defer></script>
+
+
+    <script src="scripts/components.js" defer></script>
+
+
+    <script src="scripts/player-relative.js" defer></script>
+</head>
+
+<body>
+    <div class="ui">
+        <a href="exo1-3.html">Exos 1–3</a>
+        <strong>Exo 4</strong>
+        <a href="exo5-6.html">Exo 5-6</a>
+    </div>
+
+    <a-scene fog="type: exponential; color: #bcd; density: 0.02" light="defaultLightsEnabled: false" renderer="physicallyCorrectLights: true; toneMapping: ACESFilmic; exposure: 0.5">
+        <a-assets>
+            <img id="grassTex" src="grass.png" alt="Texture d’herbe">
+        </a-assets>
+
+        <!-- Sol -->
+        <a-plane position="0 0 -3" rotation="-90 0 0" width="50" height="50" material="shader: standard; src:#grassTex; repeat:24 24; metalness:0; roughness:1; envMapIntensity:0.25">
+        </a-plane>
+
+        <!-- Joueur -->
+        <a-box id="player" position="0 0.5 -3" geometry="width:1; height:1; depth:1" material="color:#ff4a4a; metalness:0.2; roughness:0.6; envMapIntensity:0.25" player-controls-camera="cameraEl: #cam; maxSpeed:6; accel:20; decel:18; jumpSpeed:6.5">
+        </a-box>
+
+        <!-- Rig + orbit souris -->
+        <a-entity id="rig" follow-rig="target:#player; yOffset:0.75; damping:12" mouse-orbit="distance:6; minDistance:4; maxDistance:12; minPolar:5; maxPolar:85; rotateSpeed:1; zoomSpeed:1; damping:12">
+            <a-entity id="cam" camera look-controls="enabled:false" wasd-controls="enabled:false" position="0 0 6"></a-entity>
+        </a-entity>
+    </a-scene>
+</body>
+
+</html>
